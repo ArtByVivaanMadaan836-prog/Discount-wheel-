@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Spin & Win</title>
+<style>
+body{
+text-align:center;
+font-family:Arial;
+margin-top:50px;
+background:#f4f4f4;
+}
+
+#wheel{
+margin:auto;
+width:300px;
+height:300px;
+border-radius:50%;
+border:8px solid #333;
+position:relative;
+transition:transform 4s ease-out;
+background:conic-gradient(
+#ff6666 0% 20%,
+#66ff99 20% 40%,
+#6699ff 40% 60%,
+#ffcc66 60% 80%,
+#ff99cc 80% 100%
+);
+}
+
+#pointer{
+width:0;
+height:0;
+border-left:15px solid transparent;
+border-right:15px solid transparent;
+border-bottom:30px solid black;
+margin:20px auto;
+}
+
+button{
+padding:10px 25px;
+font-size:18px;
+margin-top:20px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>🎁 Spin & Win</h2>
+
+<div id="pointer"></div>
+<div id="wheel"></div>
+
+<button onclick="spin()">SPIN</button>
+
+<h3 id="result"></h3>
+
+<script>
+
+let options = [
+"2% OFF",
+"Better Luck Next Time",
+"4% OFF",
+"6% OFF",
+"Better Luck Next Time"
+];
+
+function spin(){
+
+if(localStorage.getItem("vivaan_spin")){
+document.getElementById("result").innerHTML =
+"You already used your spin!";
+return;
+}
+
+let wheel = document.getElementById("wheel");
+let random = Math.floor(Math.random()*5);
+let deg = (random * 72) + 720;
+
+wheel.style.transform = "rotate(-"+deg+"deg)";
+
+setTimeout(()=>{
+document.getElementById("result").innerHTML =
+"Result: " + options[random];
+localStorage.setItem("vivaan_spin","yes");
+},4000);
+
+}
+
+</script>
+
+</body>
+</html>
